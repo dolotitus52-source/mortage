@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mortgage Calculator</title>
+</head>
+
+<body>
+
+    <h2>Mortgage Calculator</h2>
+
+    <!-- Loan Amount -->
+    <p>Loan Amount:</p>
+    <input type="number" id="loanAmount">
+
+    <!-- Years Borrowed -->
+    <p>Years Borrowed:</p>
+    <input type="number" id="yearsBorrowed">
+
+    <!-- Annual Interest Rate -->
+    <p>Annual Interest Rate:</p>
+    <input type="number" id="annualRate">
+
+    <!-- Output Section -->
+    <p id="monthlyPayment"></p>
+    <p id="totalPayment"></p>
+    <p id="totalInterest"></p>
+
+    <!-- Button -->
+    <button id="calculateBtn">Calculate</button>
+
+
+    <script>
+
+        function calculateMortgage() {
+
+            
+            let P = document.getElementById("loanAmount").valueAsNumber;
+            let years = document.getElementById("yearsBorrowed").valueAsNumber;
+            let annualRate = document.getElementById("annualRate").valueAsNumber;
+
+            // Convert to monthly interest rate and total number of payments
+            let r = annualRate / 12 / 100;
+            let n = years * 12;
+
+            // monthly payment formula
+            let A = P * (r * Math.pow((1 + r), n)) /
+                        (Math.pow((1 + r), n) - 1);
+
+            // totals
+            let totalPayment = A * n;
+            let totalInterest = totalPayment - P;
+
+            // dsplay results
+            document.getElementById("monthlyPayment").innerHTML =
+                "The monthly payment is $" + A.toFixed(2) + ".";
+
+            document.getElementById("totalPayment").innerHTML =
+                "The total payment is $" + totalPayment.toFixed(2) + ".";
+
+            document.getElementById("totalInterest").innerHTML =
+                "The total interest is $" + totalInterest.toFixed(2) + ".";
+        }
+
+        // Button event listner
+        document
+            .getElementById("calculateBtn")
+            .addEventListener("click", calculateMortgage);
+
+    </script>
+
+</body>
+</html>
